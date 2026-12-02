@@ -27,7 +27,10 @@ csp.id = (o) ->
 csp.scope = (o) ->
   # legacy scope generator. to be deleted
   #"csp-#{@counter++}-#{Math.random!toString(36)substring(2,7)}"
-  o.scope or ('_' + btoa(csp.id(o)).replace(/=/g,'_'))
+  # the scope goes unquoted into attribute selectors ( `[scope~=...]` ), so it must be a css identifier:
+  # base64's `+` and `/` ( e.g. from a `~` in a version range ) are not, and the whole rule would be dropped.
+  # `=` is padding only at the end, so mapping both `=` and `/` to `_` can't make two ids collide.
+  o.scope or ('_' + btoa(csp.id(o)).replace(/=/g,'_').replace(/\+/g,'-').replace(/\//g,'_'))
 
 # lib spec:
 #  - id ( can be autogen )
