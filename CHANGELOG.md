@@ -1,5 +1,12 @@
 # Change Logs
 
+## v5.0.6
+
+ - fix bug: scope names could contain `+` or `/` ( base64 of the id, e.g. `@makechart/gauge@~0.0.6` ),
+   which are not valid in an unquoted attribute selector, so all rules of that scope were dropped.
+   `+` and `/` are now replaced with `-` and `_`. ids without them get the same scope as before.
+
+
 ## v5.0.5
 
  - work inside a sandboxed iframe without `allow-same-origin`. the converter parsed css in a blank

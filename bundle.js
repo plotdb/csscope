@@ -56,7 +56,7 @@ csp.id = function(o){
   return o.id || o.url || (o.ns ? o.ns + ":" : '') + "" + o.name + "@" + (o.version || 'main') + ":" + path;
 };
 csp.scope = function(o){
-  return o.scope || '_' + btoa(csp.id(o)).replace(/=/g, '_');
+  return o.scope || '_' + btoa(csp.id(o)).replace(/=/g, '_').replace(/\+/g, '-').replace(/\//g, '_');
 };
 csp._cache = {};
 csp._ver = {
